@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>운동 루틴 추천 앱</title>
+</head>
+<body>
+  <h1>운동 루틴 추천 앱</h1>
+
+  <p>운동 목적을 선택하세요.</p>
+
+  <select id="goal">
+    <option value="diet">다이어트</option>
+    <option value="muscle">근육 증가</option>
+    <option value="health">건강 관리</option>
+  </select>
+
+  <button onclick="getRoutine()">추천 받기</button>
+
+  <h2>추천 결과</h2>
+  <pre id="result"></pre>
+
+  <script>
+    async function getRoutine() {
+  const goal = document.getElementById("goal").value;
+
+  const response = await fetch("http://localhost:8000/recommend", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      goal: goal,
+      level: "초급",
+      place: "집",
+      days: 3
+    })
+  });
+
+  const data = await response.json();
+
+  document.getElementById("result").textContent =
+    JSON.stringify(data, null, 2);
+}
+  </script>
+</body>
+</html>
